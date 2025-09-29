@@ -1,6 +1,15 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
+import { provideStore, META_REDUCERS } from '@ngrx/store';
 import { AppComponent } from './app/app.component';
+import { todoReducer } from './app/state/todos/todo.reducer';
 
-bootstrapApplication(AppComponent, appConfig)
-  .catch((err) => console.error(err));
+import 'bootstrap/dist/css/bootstrap.min.css';
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideStore(
+      { todos: todoReducer },
+      
+    )
+  ]
+});
